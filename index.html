@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7d782" />
+    <title>摸魚辦公室｜老闆來了！</title>
+    <style>
+      :root {
+        --ink: #252c35;
+        --paper: #fffdf7;
+        --cream: #fff8e9;
+        --muted: #75808b;
+        --orange: #ff764b;
+        --green: #2caa79;
+        --yellow: #ffce55;
+        --line: #e9e4d8;
+        --shadow: 0 18px 55px #24313a18;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: 'Noto Sans TC', system-ui, sans-serif;
+        background-color: #f7f2e8;
+        background-image: radial-gradient(#d4cbb7 1px, transparent 1px);
+        background-size: 19px 19px;
+        display: grid;
+        place-items: center;
+        padding: 28px 16px;
+      }
+      button {
+        font: inherit;
+      }
+      .app {
+        width: min(100%, 940px);
+      }
+      .topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 3px 13px;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        background: #252c35;
+        color: #ffce55;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        transform: rotate(-5deg);
+      }
+      .version {
+        font:
+          11px 'DM Mono',
+          monospace;
+        color: #8b918f;
+        letter-spacing: 0.1em;
+      }
+      .game {
+        background: var(--paper);
+        border: 1px solid #e9e3d6;
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .head {
+        padding: 25px 30px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .eyebrow {
+        font:
+          11px 'DM Mono',
+          monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--orange);
+        font-weight: 500;
+      }
+      .title {
+        font-size: clamp(25px, 4vw, 38px);
+        letter-spacing: -0.055em;
+        line-height: 1.15;
+        margin: 7px 0 6px;
+        font-weight: 900;
+      }
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .best {
+        background: #fff7dd;
+        border: 1px solid #f1e3b8;
+        border-radius: 13px;
+        padding: 9px 13px;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .best span {
+        display: block;
+        color: #9a854e;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+      .best strong {
+        font:
+          500 16px 'DM Mono',
+          monospace;
+        color: #715b25;
+      }
+      .hud {
+        padding: 0 30px 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+      }
+      .stat {
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 10px 13px;
+        background: #fffefa;
+      }
+      .stat-label {
+        font-size: 10px;
+        color: #92999d;
+        letter-spacing: 0.08em;
+      }
+      .stat-value {
+        font:
+          500 19px 'DM Mono',
+          monospace;
+        margin-top: 3px;
+      }
+      .stat-value small {
+        font-size: 11px;
+        color: #9ca3a5;
+      }
+      .meter {
+        height: 5px;
+        border-radius: 4px;
+        background: #eeeae1;
+        margin-top: 7px;
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--green);
+        border-radius: 4px;
+        transition:
+          width 0.25s,
+          background 0.25s;
+      }
+      .meter.fun i {
+        background: var(--orange);
+      }
+      .meter.suspicion i {
+        background: #bd4a43;
+      }
+      .scene-wrap {
+        padding: 0 30px;
+      }
+      .scene {
+        height: 300px;
+        border: 1px solid #e5dfd2;
+        border-radius: 17px;
+        overflow: hidden;
+        position: relative;
+        background: #d9eff1;
+        isolation: isolate;
+      }
+      .window {
+        position: absolute;
+        inset: 0 0 79px;
+        background: linear-gradient(180deg, #d6eff0, #e7f2e5);
+        overflow: hidden;
+      }
+      .sun {
+        position: absolute;
+        right: 14%;
+        top: 29px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #ffd66f;
+        box-shadow: 0 0 0 10px #ffd66f35;
+      }
+      .cloud {
+        position: absolute;
+        color: #fff;
+        font-size: 38px;
+        opacity: 0.75;
+      }
+      .cloud.one {
+        left: 12%;
+        top: 36px;
+      }
+      .cloud.two {
+        left: 49%;
+        top: 76px;
+        font-size: 27px;
+      }
+      .building {
+        position: absolute;
+        bottom: 0;
+        height: 100px;
+        background: #bbd4cf;
+        opacity: 0.8;
+      }
+      .building.a {
+        left: 2%;
+        width: 90px;
+        height: 86px;
+      }
+      .building.b {
+        left: 17%;
+        width: 65px;
+        height: 122px;
+        background: #c8d9d1;
+      }
+      .building.c {
+        right: 4%;
+        width: 130px;
+        height: 94px;
+        background: #b5d1ca;
+      }
+      .building:before {
+        content: '▪ ▪ ▪';
+        position: absolute;
+        inset: 15px 8px;
+        color: #f9e8ae;
+        line-height: 23px;
+        letter-spacing: 7px;
+        font-size: 12px;
+      }
+      .floor {
+        position: absolute;
+        inset: auto 0 0;
+        height: 81px;
+        background: #c78b62;
+        border-top: 7px solid #ae704c;
+      }
+      .floor:after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 7px;
+        height: 1px;
+        background: #dba47e;
+        box-shadow: 0 30px #ae704c;
+      }
+      .desk {
+        position: absolute;
+        z-index: 2;
+        bottom: 61px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(52%, 390px);
+        height: 19px;
+        border-radius: 5px;
+        background: #8e5f45;
+        box-shadow: 0 7px 0 #714932;
+      }
+      .desk:after {
+        content: '';
+        position: absolute;
+        width: 13px;
+        height: 56px;
+        right: 21px;
+        top: 19px;
+        background: #80543d;
+        box-shadow: -228px 0 #80543d;
+      }
+      .monitor {
+        position: absolute;
+        z-index: 3;
+        left: 50%;
+        bottom: 98px;
+        transform: translateX(-50%);
+        width: 128px;
+        height: 83px;
+        border: 7px solid #343e48;
+        border-bottom-width: 11px;
+        border-radius: 8px;
+        background: #c5eed7;
+        box-shadow: 0 3px 0 #263039;
+      }
+      .monitor:after {
+        content: '';
+        position: absolute;
+        width: 30px;
+        height: 12px;
+        background: #59636a;
+        bottom: -22px;
+        left: 42px;
+        border-radius: 0 0 3px 3px;
+      }
+      .screen-content {
+        height: 100%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #28664f;
+        font-size: 9px;
+        font-weight: 800;
+        line-height: 1.5;
+        padding: 8px;
+      }
+      .screen-content .big {
+        font-size: 22px;
+        display: block;
+      }
+      .character {
+        position: absolute;
+        z-index: 4;
+        left: 50%;
+        bottom: 67px;
+        transform: translateX(-50%);
+        font-size: 68px;
+        filter: drop-shadow(0 4px 1px #634a3a24);
+        transition: transform 0.25s;
+      }
+      .mug {
+        position: absolute;
+        z-index: 4;
+        left: calc(50% + 95px);
+        bottom: 79px;
+        font-size: 22px;
+        transform: rotate(-8deg);
+      }
+      .boss {
+        position: absolute;
+        z-index: 5;
+        right: 18px;
+        top: 28px;
+        font-size: 62px;
+        transform: translateX(150px) rotate(8deg);
+        transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
+      }
+      .boss.show {
+        transform: translateX(0) rotate(-5deg);
+      }
+      .boss-bubble {
+        position: absolute;
+        right: 93px;
+        top: 35px;
+        background: white;
+        border: 2px solid var(--ink);
+        border-radius: 12px 12px 3px 12px;
+        padding: 7px 10px;
+        font-size: 11px;
+        font-weight: 800;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: 0.2s;
+        white-space: nowrap;
+      }
+      .boss-bubble.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .status-pill {
+        position: absolute;
+        z-index: 6;
+        left: 14px;
+        top: 13px;
+        border-radius: 999px;
+        background: #ffffffd9;
+        padding: 6px 10px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #4c6065;
+      }
+      .status-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        margin-right: 6px;
+      }
+      .alert {
+        position: absolute;
+        z-index: 6;
+        left: 50%;
+        top: 16px;
+        transform: translate(-50%, -10px);
+        background: #ff764b;
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 900;
+        box-shadow: 0 4px 12px #9c443346;
+        opacity: 0;
+        transition: 0.18s;
+        white-space: nowrap;
+      }
+      .alert.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .alert.safe {
+        background: #278d69;
+      }
+      .screen-vibe {
+        position: absolute;
+        z-index: 6;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(-8deg);
+        font-size: 14px;
+        font-weight: 900;
+        color: #ff764b;
+        border: 3px solid #ff764b;
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: #fffdf2;
+        opacity: 0;
+        transition: 0.15s;
+      }
+      .screen-vibe.show {
+        opacity: 1;
+        animation: stamp 0.2s ease-out;
+      }
+      @keyframes stamp {
+        from {
+          scale: 1.6;
+        }
+        to {
+          scale: 1;
+        }
+      }
+      .bottom {
+        padding: 17px 30px 23px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        align-items: center;
+      }
+      .mode-copy {
+        font-size: 12px;
+        color: #7d878c;
+        min-height: 20px;
+      }
+      .mode-copy strong {
+        color: var(--ink);
+      }
+      .actions {
+        display: flex;
+        gap: 9px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 11px;
+        padding: 11px 17px;
+        font-weight: 800;
+        font-size: 12px;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          filter 0.15s,
+          box-shadow 0.15s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.03);
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-main {
+        background: var(--ink);
+        color: #fff;
+        box-shadow: 0 4px 0 #111820;
+      }
+      .btn-work {
+        background: #dff5e9;
+        color: #1f805a;
+      }
+      .btn-fish {
+        background: #ffeadf;
+        color: #c45b36;
+      }
+      .btn[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .keyhint {
+        font:
+          10px 'DM Mono',
+          monospace;
+        color: #9aa0a1;
+        text-align: center;
+        margin-top: 8px;
+      }
+      .key {
+        display: inline-block;
+        border: 1px solid #d9d9d4;
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 1px 5px;
+        color: #697277;
+        background: white;
+      }
+      .overlay {
+        position: absolute;
+        z-index: 10;
+        inset: 0;
+        background: #24313b9c;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+      }
+      .overlay.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal {
+        width: min(100%, 380px);
+        background: var(--paper);
+        border-radius: 20px;
+        padding: 25px 25px 22px;
+        text-align: center;
+        box-shadow: 0 20px 50px #101a2450;
+        transform: translateY(10px);
+        transition: transform 0.25s;
+      }
+      .overlay.show .modal {
+        transform: translateY(0);
+      }
+      .modal-emoji {
+        font-size: 40px;
+      }
+      .modal h2 {
+        font-size: 22px;
+        letter-spacing: -0.04em;
+        margin: 7px 0;
+      }
+      .modal p {
+        font-size: 12px;
+        line-height: 1.8;
+        color: #78828a;
+        margin: 0 auto 17px;
+        max-width: 300px;
+      }
+      .instructions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 0 auto 18px;
+        text-align: left;
+      }
+      .instruction {
+        background: #f6f3eb;
+        border-radius: 10px;
+        padding: 9px;
+        font-size: 10px;
+        color: #667077;
+        line-height: 1.6;
+      }
+      .instruction b {
+        display: block;
+        color: #252c35;
+        font-size: 11px;
+      }
+      .result-score {
+        font:
+          500 35px 'DM Mono',
+          monospace;
+        color: #278d69;
+        margin: 3px;
+      }
+      .rank {
+        display: inline-block;
+        background: #fff1c5;
+        color: #886514;
+        border-radius: 99px;
+        padding: 5px 11px;
+        font-size: 11px;
+        font-weight: 900;
+        margin: 2px 0 13px;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        margin: 12px 4px 0;
+        color: #999b95;
+        font-size: 10px;
+      }
+      .footer span:last-child {
+        font-family: 'DM Mono', monospace;
+      }
+      @media (max-width: 640px) {
+        body {
+          padding: 14px 10px;
+        }
+        .game {
+          border-radius: 19px;
+        }
+        .head {
+          padding: 20px 18px 14px;
+        }
+        .best {
+          padding: 7px 9px;
+        }
+        .hud {
+          padding: 0 18px 13px;
+          gap: 7px;
+        }
+        .stat {
+          padding: 9px;
+        }
+        .stat-value {
+          font-size: 16px;
+        }
+        .scene-wrap {
+          padding: 0 12px;
+        }
+        .scene {
+          height: 270px;
+        }
+        .bottom {
+          padding: 15px 18px 19px;
+          grid-template-columns: 1fr;
+          gap: 11px;
+        }
+        .actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .actions .btn-main {
+          grid-column: 1/-1;
+        }
+        .mode-copy {
+          text-align: center;
+        }
+        .boss {
+          right: 8px;
+          top: 45px;
+          font-size: 54px;
+        }
+        .boss-bubble {
+          right: 74px;
+          top: 50px;
+        }
+        .desk {
+          width: 70%;
+        }
+        .character {
+          font-size: 61px;
+        }
+        .footer {
+          padding: 0 3px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <div class="topline">
+        <div class="brand">
+          <span class="brand-mark">摸</span><span>摸魚人力資源部</span>
+        </div>
+        <span class="version">EMPLOYEE SIMULATOR · 01</span>
+      </div>
+      <section class="game" aria-label="摸魚辦公室遊戲">
+        <header class="head">
+          <div>
+            <div class="eyebrow">A VERY SERIOUS WORK SIMULATOR</div>
+            <h1 class="title">老闆來了！</h1>
+            <p class="subtitle">在努力工作與靈魂出竅之間，取得微妙平衡。</p>
+          </div>
+          <div class="best">
+            <span>本日最佳摸魚分</span><strong id="best">0000</strong>
+          </div>
+        </header>
+        <section class="hud" aria-label="遊戲狀態">
+          <div class="stat">
+            <div class="stat-label">下班倒數</div>
+            <div class="stat-value">
+              <span id="time">45</span><small> 秒</small>
+            </div>
+            <div class="meter"><i id="timeBar"></i></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">工作進度</div>
+            <div class="stat-value">
+              <span id="workVal">0</span><small> %</small>
+            </div>
+            <div class="meter"><i id="workBar"></i></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">摸魚快樂值</div>
+            <div class="stat-value">
+              <span id="funVal">0</span><small> 分</small>
+            </div>
+            <div class="meter fun"><i id="funBar"></i></div>
+          </div>
+        </section>
+        <div class="scene-wrap">
+          <div class="scene" id="scene">
+            <div class="window">
+              <div class="sun"></div>
+              <div class="cloud one">☁</div>
+              <div class="cloud two">☁</div>
+              <div class="building a"></div>
+              <div class="building b"></div>
+              <div class="building c"></div>
+            </div>
+            <div class="floor"></div>
+            <div class="status-pill">
+              <i class="status-dot" id="dot"></i
+              ><span id="modeLabel">待機中</span>
+            </div>
+            <div class="alert" id="alert">⚠ 電梯「叮」！老闆要來了！</div>
+            <div class="boss" id="boss" aria-hidden="true">👨‍💼</div>
+            <div class="boss-bubble" id="bubble">在忙什麼呢？</div>
+            <div class="monitor">
+              <div class="screen-content" id="screen">
+                <span><i class="big">📊</i>Q3 業績報表</span>
+              </div>
+            </div>
+            <div class="screen-vibe" id="vibe">迷因小編在線</div>
+            <div class="character" id="character">🧑‍💻</div>
+            <div class="mug">☕</div>
+            <div class="desk"></div>
+            <div class="overlay show" id="overlay">
+              <div class="modal">
+                <div class="modal-emoji" id="modalEmoji">🫡</div>
+                <h2 id="modalTitle">新進員工，請就位</h2>
+                <p id="modalText">
+                  撐過 45
+                  秒，至少做出一點工作進度。老闆會不定時巡邏，別讓他發現你的螢幕在播貓咪！
+                </p>
+                <div class="instructions">
+                  <div class="instruction">
+                    <b>📈 認真工作</b>增加工作進度，保住年終。
+                  </div>
+                  <div class="instruction">
+                    <b>🐟 偷偷摸魚</b>累積快樂值，但小心被抓包。
+                  </div>
+                </div>
+                <button class="btn btn-main" id="startBtn">
+                  開始假裝專業　→
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom">
+          <div>
+            <div class="mode-copy" id="modeCopy">
+              準備好了嗎？你的 Excel 看起來很需要一點幫助。
+            </div>
+            <div class="keyhint">
+              切換狀態 <span class="key">空白鍵</span> 或點按鈕
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-work" id="workBtn" disabled>
+              📊 開始工作</button
+            ><button class="btn btn-fish" id="fishBtn" disabled>
+              🐟 偷偷摸魚
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="footer">
+        <span>免責聲明：本公司不對任何 Excel 造成的精神傷害負責。</span
+        ><span>V1.0 · 100% NOT PRODUCTIVE</span>
+      </div>
+    </main>
+    <script>
+      (()=>{
+        const $=id=>document.getElementById(id);
+        const ui={time:$('time'),timeBar:$('timeBar'),workVal:$('workVal'),workBar:$('workBar'),funVal:$('funVal'),funBar:$('funBar'),modeLabel:$('modeLabel'),dot:$('dot'),alert:$('alert'),boss:$('boss'),bubble:$('bubble'),screen:$('screen'),vibe:$('vibe'),character:$('character'),overlay:$('overlay'),modalEmoji:$('modalEmoji'),modalTitle:$('modalTitle'),modalText:$('modalText'),start:$('startBtn'),work:$('workBtn'),fish:$('fishBtn'),copy:$('modeCopy'),best:$('best')};
+        const DURATION=45;let state={running:false,mode:'work',left:DURATION,work:0,fun:0,strikes:0,bossPhase:'none',phaseTime:0,nextVisit:6,raf:0,last:0,visitCount:0};let best=Number(localStorage.getItem('office-fish-best')||0);ui.best.textContent=String(best).padStart(4,'0');
+        function setMode(mode){if(!state.running)return;state.mode=mode;const fishing=mode==='fish';ui.modeLabel.textContent=fishing?'正在摸魚（心靈充電）':'認真工作（表情嚴肅）';ui.dot.style.background=fishing?'#ff764b':'#2caa79';ui.screen.innerHTML=fishing?'<span><i class="big">🐈</i>貓咪迷因鑑賞中</span>':'<span><i class="big">📊</i>Q3 業績報表</span>';ui.vibe.classList.toggle('show',fishing);ui.character.textContent=fishing?'😎':'🧑‍💻';ui.copy.innerHTML=fishing?'<strong>靈魂正在回血。</strong>這隻貓看起來比你更有 KPI。':'<strong>勤奮模式啟動。</strong>至少把滑鼠移動得像有在忙。';ui.work.disabled=!fishing;ui.fish.disabled=fishing;}
+        function toggle(){if(!state.running)return;setMode(state.mode==='work'?'fish':'work')}
+        function start(){cancelAnimationFrame(state.raf);state={running:true,mode:'work',left:DURATION,work:0,fun:0,strikes:0,bossPhase:'none',phaseTime:0,nextVisit:5+Math.random()*3,raf:0,last:performance.now(),visitCount:0};ui.overlay.classList.remove('show');ui.work.disabled=false;ui.fish.disabled=false;setMode('work');state.raf=requestAnimationFrame(loop)}
+        function visit(){state.bossPhase='warning';state.phaseTime=1.65;state.visitCount++;ui.alert.textContent='⚠ 電梯「叮」！老闆正在靠近！';ui.alert.classList.remove('safe');ui.alert.classList.add('show');ui.boss.classList.add('show');ui.bubble.classList.remove('show');ui.copy.innerHTML='<strong>電梯「叮」了！</strong>趁老闆走過來前，趕快切回工作畫面！'}
+        function catchResult(){if(state.mode==='fish'){state.strikes++;state.fun=Math.max(0,state.fun-12);ui.bubble.textContent=state.strikes===1?'這是在看什麼？':'又在看貓？';ui.character.textContent='😱';ui.alert.textContent=`抓包！摸魚罪 +1（${state.strikes}/3）`;ui.alert.classList.remove('safe');ui.alert.classList.add('show');ui.copy.innerHTML='<strong>糟糕，被老闆看到啦！</strong>他開始懷疑你是來上班的。';if(state.strikes>=3){finish(false);return}}else{ui.alert.textContent='✅ 老闆被你的報表感動了（才怪）';ui.alert.classList.add('safe');ui.alert.classList.add('show');ui.copy.innerHTML='<strong>危機解除。</strong>你甚至還開著一張真正的表格，太專業了。'}ui.bubble.classList.add('show');state.bossPhase='exit';state.phaseTime=1.15}
+        function finish(won){state.running=false;cancelAnimationFrame(state.raf);ui.work.disabled=true;ui.fish.disabled=true;ui.boss.classList.remove('show');ui.bubble.classList.remove('show');ui.alert.classList.remove('show');const score=Math.round(state.fun+state.work*1.4+Math.max(0,state.left)*2);if(score>best){best=score;localStorage.setItem('office-fish-best',String(best));ui.best.textContent=String(best).padStart(4,'0')}ui.modalEmoji.textContent=won?(state.fun>75?'🏖️':'🎉'):'🫣';ui.modalTitle.textContent=won?'下班啦，摸魚大師！':'人資部想跟你聊聊';ui.modalText.innerHTML=won?`你撐過了整整 45 秒，還完成 <b>${Math.round(state.work)}%</b> 的工作。說真的，這已經超出本公司的預期。`:`你被抓包 ${state.strikes} 次，老闆已把你的貓咪迷因列為公司資產。下次記得切換畫面！`;const result=document.createElement('div');result.className='result-score';result.textContent=String(score).padStart(4,'0');const rank=document.createElement('div');rank.className='rank';rank.textContent=state.fun>75?'首席摸魚長':state.work>65?'模範工具人':'資深裝忙專員';const old=ui.modalTitle.parentElement.querySelector('.result-score,.rank');if(old)old.remove();const oldRank=ui.modalTitle.parentElement.querySelector('.rank');if(oldRank)oldRank.remove();ui.modalTitle.after(rank);ui.modalTitle.after(result);ui.start.textContent='再玩一局　↻';ui.overlay.classList.add('show')}
+        function loop(now){if(!state.running)return;const dt=Math.min(.05,(now-state.last)/1000);state.last=now;state.left-=dt;if(state.mode==='work')state.work=Math.min(100,state.work+dt*2.2);else state.fun+=dt*3.2;
+          if(state.bossPhase==='none'){state.nextVisit-=dt;if(state.nextVisit<=0)visit()}else{state.phaseTime-=dt;if(state.bossPhase==='warning'&&state.phaseTime<=0)catchResult();else if(state.bossPhase==='exit'&&state.phaseTime<=0){state.bossPhase='none';state.nextVisit=5.5+Math.random()*5;ui.boss.classList.remove('show');ui.bubble.classList.remove('show');ui.alert.classList.remove('show');if(state.mode==='work')ui.character.textContent='🧑‍💻';}}
+          ui.time.textContent=String(Math.ceil(Math.max(0,state.left)));ui.timeBar.style.width=`${Math.max(0,state.left/DURATION*100)}%`;ui.workVal.textContent=String(Math.round(state.work));ui.workBar.style.width=`${state.work}%`;ui.funVal.textContent=String(Math.round(state.fun));ui.funBar.style.width=`${Math.min(100,state.fun/1.5)}%`;
+          if(state.left<=0){finish(true);return}state.raf=requestAnimationFrame(loop)}
+        ui.start.addEventListener('click',start);ui.work.addEventListener('click',()=>setMode('work'));ui.fish.addEventListener('click',()=>setMode('fish'));window.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(ui.overlay.classList.contains('show')){start()}else toggle()}});
+      })();
+    </script>
+  </body>
+</html>
